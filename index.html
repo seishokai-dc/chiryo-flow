@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>インプラント治療の流れ — 説明ビルダー</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="治療の流れ">
+<meta name="theme-color" content="#F7F2E8">
+<meta name="robots" content="noindex,nofollow">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F7F2E8; --paper:#FFFDF8; --ink:#26322F; --sub:#5B6764; --line:#C9D3CF;
+  --teal:#1F5A5B; --teal2:#3E7F7A; --mint:#E1ECE8; --brown:#9A6B3F; --sand:#EFE3CF; --panel:#ECE5D6; --red:#C0553A;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#1d2422;overflow:hidden}
+body{font-family:'Zen Kaku Gothic New','Noto Sans JP',sans-serif;color:var(--ink);-webkit-user-select:none;user-select:none}
+#viewport{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#stage{width:1440px;height:1080px;position:relative;background:var(--bg);transform-origin:center center;flex:none;display:flex;overflow:hidden}
+button{font-family:inherit}
+
+/* ---------- staff panel ---------- */
+#panel{width:380px;flex:none;height:100%;background:var(--panel);padding:24px 26px 20px;display:flex;flex-direction:column;gap:12px;border-right:1px solid #DDD4C2;transition:margin-left .3s ease}
+body.hide-panel #panel{margin-left:-380px}
+.p-head{display:flex;align-items:center;justify-content:space-between}
+.p-head h2{margin:0;font-size:22px;font-weight:700;color:var(--teal)}
+.p-head button{border:0;background:#E2D9C6;color:var(--sub);font-size:15px;font-weight:700;padding:8px 12px;border-radius:8px;cursor:pointer;min-height:40px}
+.grp{display:flex;flex-direction:column;gap:6px}
+.grp label.t{font-size:17px;font-weight:700;color:var(--ink);display:flex;justify-content:space-between;align-items:baseline}
+.grp label.t small{font-weight:500;font-size:14px;color:var(--sub)}
+.seg{display:flex;background:#E2D9C6;border-radius:11px;padding:3px;gap:3px}
+.seg button{flex:1;border:0;background:transparent;font-size:16px;padding:6px 4px;border-radius:8px;color:var(--sub);cursor:pointer;line-height:1.2;min-height:46px}
+.seg button.on{background:var(--paper);color:var(--teal);font-weight:700;box-shadow:0 2px 6px rgba(31,90,91,.15)}
+.grp.disabled{opacity:.35;pointer-events:none}
+.chk{display:flex;gap:6px}
+.chk button{flex:1;border:2px solid #D5CAB4;background:transparent;font-size:16px;padding:6px;border-radius:10px;color:var(--sub);cursor:pointer;min-height:46px}
+.chk button.on{border-color:var(--brown);background:var(--sand);color:#6E4A27;font-weight:700}
+.presets{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+.presets button{border:1px solid #CFC4AE;background:var(--paper);font-size:15px;padding:6px 4px;border-radius:9px;cursor:pointer;color:var(--ink);min-height:44px}
+.p-foot{margin-top:auto;display:flex;flex-direction:column;gap:8px}
+.p-foot input{font:inherit;font-size:18px;padding:9px 12px;border-radius:10px;border:1px solid #CFC4AE;background:var(--paper);width:100%;-webkit-user-select:text;user-select:text}
+.p-foot .row{display:flex;gap:8px}
+.btn{flex:1;border:0;font-size:17px;font-weight:700;padding:10px;border-radius:10px;cursor:pointer;min-height:48px}
+.btn.pri{background:var(--teal);color:#fff}
+.btn.sec{background:transparent;border:2px solid var(--teal);color:var(--teal)}
+
+#openPanel{position:absolute;left:0;top:50%;transform:translateY(-50%);z-index:20;border:0;background:var(--teal);color:#fff;font-size:16px;font-weight:700;writing-mode:vertical-rl;padding:18px 10px;border-radius:0 12px 12px 0;cursor:pointer;display:none;letter-spacing:.1em}
+body.hide-panel #openPanel{display:block}
+
+/* ---------- patient area ---------- */
+#patient{flex:1;min-width:0;height:100%;position:relative;padding:32px 40px 0 40px;background:var(--bg)}
+.ph{display:flex;align-items:center;justify-content:space-between;height:68px;gap:20px}
+.ph h1{margin:0;font-family:'Shippori Mincho',serif;font-weight:600;font-size:42px;color:var(--teal);line-height:1.2;white-space:nowrap}
+.tabs{display:flex;background:#E8E0CF;border-radius:999px;padding:4px}
+.tabs button{border:0;background:transparent;font-size:18px;font-weight:700;color:var(--sub);padding:10px 22px;border-radius:999px;cursor:pointer;min-height:48px;white-space:nowrap}
+.tabs button.on{background:var(--teal);color:#fff}
+.view{display:none}
+.view.on{display:block}
+
+.sum{display:grid;grid-template-columns:250px 250px 1fr;gap:14px;margin-top:14px;height:140px}
+.card{background:var(--paper);border-radius:18px;padding:16px 22px;box-shadow:0 5px 16px rgba(31,90,91,.08);overflow:hidden}
+.card .lab{font-size:18px;font-weight:700;color:var(--teal);white-space:nowrap}
+.card .big{font-size:24px;font-weight:700;margin-top:6px;white-space:nowrap}
+.card .big em{font-style:normal;font-size:60px;letter-spacing:-.02em;color:var(--ink);line-height:1;margin:0 3px}
+.card .note{font-size:16px;color:var(--sub);margin-top:2px}
+.card.add{background:var(--sand);box-shadow:none}
+.card.add .lab{color:#6E4A27}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{background:var(--paper);border-radius:999px;padding:4px 13px;font-size:18px;font-weight:500;color:#6E4A27}
+.chip.none{background:transparent;color:var(--sub);padding-left:0}
+
+/* timeline */
+.tl{margin-top:18px;height:206px;position:relative}
+.tl .lab{font-size:19px;font-weight:700;color:var(--teal);display:flex;gap:22px;align-items:center}
+.legend{display:flex;gap:14px;font-size:15px;font-weight:500;color:var(--sub);flex-wrap:wrap}
+.legend i{display:inline-block;width:18px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:5px}
+#track{position:absolute;left:0;right:0;top:36px;height:170px}
+.seg-bar{position:absolute;top:58px;height:42px;border-radius:6px;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:500;white-space:nowrap}
+.seg-bar.wait{background:repeating-linear-gradient(-45deg,#DDE5E2 0 9px,#EEF2F0 9px 18px);color:var(--sub)}
+.seg-bar.prep{background:#D9C3A3}
+.seg-bar.surgery{background:var(--teal)}
+.seg-bar.final{background:var(--teal2)}
+.seg-bar.added{box-shadow:inset 0 0 0 3px var(--brown)}
+.badge{position:absolute;width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;font-size:15px;font-weight:700;display:flex;align-items:center;justify-content:center;transform:translateX(-50%)}
+.badge.added{background:var(--brown)}
+.stem{position:absolute;width:2px;background:#9AA9A5;transform:translateX(-50%)}
+.dot{position:absolute;top:73px;width:12px;height:12px;border-radius:50%;background:#fff;transform:translateX(-50%);box-shadow:0 0 0 2px rgba(0,0,0,.15)}
+.tick{position:absolute;top:106px;font-size:15px;color:var(--sub);transform:translateX(-50%);white-space:nowrap}
+.tick:before{content:"";position:absolute;left:50%;top:-5px;width:1px;height:4px;background:#9AA9A5}
+.now{position:absolute;top:50px;height:58px;width:3px;background:var(--red);transform:translateX(-50%);z-index:3}
+.now span{position:absolute;top:-24px;left:50%;transform:translateX(-50%);background:var(--red);color:#fff;font-size:14px;font-weight:700;padding:1px 9px;border-radius:999px;white-space:nowrap}
+.endcap{position:absolute;top:58px;height:42px;border:2px dashed #9AA9A5;border-left:0;border-radius:0 6px 6px 0;display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--sub);white-space:nowrap;overflow:hidden}
+.tband{position:absolute;top:134px;height:28px;border-radius:999px;background:#F3D9C9;color:#8A3F22;font-size:15px;font-weight:700;display:flex;align-items:center;padding:0 14px;white-space:nowrap;overflow:hidden}
+.tband.gap{background:repeating-linear-gradient(-45deg,#F1E1D8 0 6px,#FBF3EE 6px 12px);color:#8A3F22}
+
+/* steps */
+.steps-h{display:flex;align-items:baseline;justify-content:space-between}
+.steps-h .lab{font-size:19px;font-weight:700;color:var(--teal)}
+.steps-h .hint2{font-size:15px;color:var(--sub)}
+#steps{margin-top:10px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+body.hide-panel #steps{grid-template-columns:repeat(5,1fr)}
+.st{position:relative;min-height:100px;border-radius:14px;background:var(--paper);padding:10px 12px 10px 52px;cursor:pointer;box-shadow:0 4px 12px rgba(31,90,91,.07);display:flex;flex-direction:column;justify-content:center}
+.st:active{transform:scale(.98)}
+.st .n{position:absolute;left:12px;top:12px;width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;font-weight:700;font-size:16px;display:flex;align-items:center;justify-content:center}
+.st .tt{font-size:20px;font-weight:700;line-height:1.28;text-wrap:pretty}
+.st .ss{font-size:15px;color:var(--sub);line-height:1.35;margin-top:2px}
+.st .mm{font-size:16px;font-weight:500;color:var(--teal);margin-top:3px}
+.st.added{background:var(--sand);box-shadow:none;padding-top:26px}
+.st.added .n{background:var(--brown)}
+.st.added .tag{position:absolute;right:8px;top:7px;font-size:13px;font-weight:700;color:#6E4A27;border:1.5px solid var(--brown);border-radius:5px;padding:0 5px}
+.st.wait{background:repeating-linear-gradient(-45deg,#E4EBE8 0 10px,#F1F4F2 10px 20px);box-shadow:none}
+.st.wait .n{background:#8FA6A0}
+.st.wait .mm{color:var(--sub)}
+.st.wait.added{box-shadow:inset 0 0 0 2px #D9C3A3}
+.st .tmp{font-size:14px;font-weight:700;color:#8A3F22;margin-top:3px}
+.st.done{opacity:.42}
+.st.cur{outline:4px solid var(--red);outline-offset:2px}
+.st.cur:after{content:"いまここ";position:absolute;right:8px;bottom:8px;background:var(--red);color:#fff;font-size:13px;font-weight:700;padding:1px 8px;border-radius:999px}
+.st.maint{background:var(--teal);color:#fff;cursor:default}
+/* dense: many steps */
+#steps.dense{grid-template-columns:repeat(5,1fr);gap:8px}
+body.hide-panel #steps.dense{grid-template-columns:repeat(6,1fr)}
+#steps.dense .st{min-height:82px;padding:8px 8px 8px 42px}
+#steps.dense .st.added{padding-top:22px}
+#steps.dense .st .n{left:9px;top:9px;width:26px;height:26px;font-size:14px}
+#steps.dense .st .tt{font-size:17px}
+#steps.dense .st .ss{font-size:13px}
+#steps.dense .st .mm{font-size:14px}
+#steps.dense .st .tmp{font-size:12.5px}
+#steps.dense .st.added .tag{font-size:12px;top:5px;right:6px}
+#steps.dense .st.cur:after{font-size:12px;bottom:5px;right:5px}
+body.dense-tl .sum{height:124px}
+body.dense-tl .card .big em{font-size:52px}
+body.dense-tl .tl{margin-top:12px}
+.st.maint .n{background:#E9D6B8;color:var(--teal)}
+.st.maint .ss,.st.maint .mm{color:#D6E6E2}
+
+/* compare */
+.cmp-lead{margin-top:10px;font-size:19px;color:var(--sub);line-height:1.5}
+.cmp{margin-top:12px;display:grid;grid-template-columns:200px repeat(3,1fr);column-gap:14px}
+.cmp .colh{background:var(--paper);border-radius:18px 18px 0 0;padding:12px 20px 10px;text-align:center}
+.cmp .colh.me{background:var(--teal);color:#fff}
+.cmp .colh h3{margin:0;font-family:'Shippori Mincho',serif;font-size:32px;font-weight:600}
+.cmp .colh p{margin:4px 0 0;font-size:15px;color:var(--sub)}
+.cmp .colh.me p{color:#D6E6E2}
+.cmp .sub{font-size:15px;color:#6E4A27;font-weight:500;margin-top:2px}
+.cmp .rh{font-size:18px;font-weight:700;color:var(--teal);padding:9px 0;border-top:1px solid #DDD4C2;display:flex;align-items:center}
+.cmp .c{background:var(--paper);padding:9px 20px;font-size:18px;min-height:62px;line-height:1.45;border-top:1px solid #EAE3D4;display:flex;align-items:center;text-wrap:pretty}
+.cmp .c.me{background:#EAF2EF}
+.cmp .c.last{border-radius:0 0 18px 18px}
+.cmp .num{font-size:20px;font-weight:700}
+.cmp .num em{font-style:normal;font-size:36px;margin:0 2px}
+.cmp .bar{height:12px;border-radius:6px;background:var(--teal2);margin-top:8px}
+.cmp .barwrap{width:100%}
+.cmp .mark{display:inline-flex;width:30px;height:30px;border-radius:50%;align-items:center;justify-content:center;font-size:18px;font-weight:700;margin-right:10px;flex:none}
+.mk-g{background:#D4E7E0;color:var(--teal)} .mk-m{background:#EFE3CF;color:#6E4A27} .mk-b{background:#F3D9C9;color:#8A3F22}
+.cmp-note{margin-top:10px;font-size:15px;color:var(--sub);line-height:1.5}
+
+.foot{position:absolute;left:40px;right:40px;bottom:16px;font-size:15px;color:var(--sub);display:flex;justify-content:space-between;align-items:flex-end;gap:20px}
+.foot .who{font-size:17px;color:var(--ink);white-space:nowrap}
+.foot .who b{font-weight:500;border-bottom:1.5px solid var(--ink);padding:0 6px;display:inline-block;min-width:150px;text-align:center}
+
+@media print{
+  @page{size:A4 landscape;margin:0}
+  html,body{background:#fff;overflow:visible;height:auto}
+  #viewport{position:static;display:block}
+  #stage{transform:none!important;width:1440px;height:1080px;zoom:.7}
+  #panel,#openPanel,.tabs{display:none!important}
+  body.hide-panel #steps{grid-template-columns:repeat(5,1fr)}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<div id="viewport"><div id="stage">
+
+  <aside id="panel" data-screen-label="スタッフ操作">
+    <div class="p-head"><h2>条件を選ぶ</h2><button id="hidePanel">隠す ◀</button></div>
+    <div class="grp"><label class="t">よくあるパターン</label>
+      <div class="presets"><button data-preset="std">標準</button><button data-preset="ext">抜歯あり</button><button data-preset="hard">上あご・難症例</button></div></div>
+    <div class="grp"><label class="t">部位</label>
+      <div class="seg" data-key="jaw"><button data-v="lower">下あご</button><button data-v="upper">上あご</button></div></div>
+    <div class="grp"><label class="t">先に行う治療</label>
+      <div class="chk"><button data-tog="perio">歯周病の治療</button><button data-tog="caries">むし歯・根の治療</button></div></div>
+    <div class="grp"><label class="t">抜歯</label>
+      <div class="seg" data-key="ext"><button data-v="none">なし</button><button data-v="wait">抜いて<br>治りを待つ</button><button data-v="imm">手術と<br>同じ日</button></div></div>
+    <div class="grp"><label class="t">骨の量（骨造成）</label>
+      <div class="seg" data-key="bone"><button data-v="none">十分</button><button data-v="simul">手術と<br>同時に</button><button data-v="staged">先に行い<br>待つ</button></div></div>
+    <div class="grp" id="sinusGrp"><label class="t">上あごの骨（洞の底） <small>上あごのみ</small></label>
+      <div class="seg" data-key="sinus"><button data-v="none">不要</button><button data-v="socket">ソケット<br>リフト</button><button data-v="sinus">サイナス<br>リフト</button></div></div>
+    <div class="grp"><label class="t">手術の方法</label>
+      <div class="seg" data-key="stage"><button data-v="one">1回法</button><button data-v="two">2回法</button></div></div>
+    <div class="grp"><label class="t">歯がない間の仮の歯</label>
+      <div class="seg" data-key="tmp"><button data-v="none">なし</button><button data-v="denture">仮の<br>入れ歯</button><button data-v="fixed">仮歯<br>（固定）</button></div></div>
+    <div class="grp"><label class="t">最終の歯の前に仮歯で確認</label>
+      <div class="seg" data-key="temp"><button data-v="no">なし</button><button data-v="yes">あり</button></div></div>
+    <div class="p-foot">
+      <input id="name" placeholder="患者さまのお名前（印刷用）">
+      <div class="row"><button class="btn sec" id="reset">今日に戻す</button><button class="btn pri" id="print">印刷して渡す</button></div>
+    </div>
+  </aside>
+  <button id="openPanel">条件を選ぶ ▶</button>
+
+  <main id="patient" data-screen-label="患者さま説明画面">
+    <div class="ph">
+      <h1 id="title">あなたのインプラント治療の流れ</h1>
+      <div class="tabs"><button data-view="flow">治療の流れ</button><button data-view="cmp">ほかの方法と比べる</button></div>
+    </div>
+
+    <!-- FLOW -->
+    <section class="view" id="v-flow">
+      <div class="sum">
+        <div class="card"><div class="lab" id="vLab">通院の回数</div><div class="big">約<em id="vNum">–</em>回</div><div class="note">最終の歯が入るまで</div></div>
+        <div class="card"><div class="lab" id="mLab">治療の期間</div><div class="big">約<em id="mNum">–</em>か月</div><div class="note">待つ期間も含みます</div></div>
+        <div class="card add"><div class="lab">あなたの場合に加わる治療</div><div class="chips" id="chips"></div></div>
+      </div>
+      <div class="tl">
+        <div class="lab">時間の流れ
+          <div class="legend"><span><i style="background:#D9C3A3"></i>診察・準備</span><span><i style="background:#1F5A5B"></i>手術</span><span><i style="background:repeating-linear-gradient(-45deg,#CBD6D2 0 4px,#EEF2F0 4px 8px)"></i>待つ（通院はほぼなし）</span><span><i style="background:#3E7F7A"></i>歯を入れる</span><span><i style="background:#fff;box-shadow:0 0 0 2px rgba(0,0,0,.2);border-radius:50%;width:11px;height:11px"></i>通院</span></div>
+        </div>
+        <div id="track"></div>
+      </div>
+      <div class="steps-h"><div class="lab">治療の順番</div><div class="hint2"><span style="display:inline-block;width:16px;height:16px;background:var(--sand);border:2px solid var(--brown);border-radius:4px;vertical-align:-3px"></span>　＝ あなたの場合に加わる治療</div></div>
+      <div id="steps"></div>
+    </section>
+
+    <!-- COMPARE -->
+    <section class="view" id="v-cmp">
+      <div class="cmp-lead">歯を失ったところを補う方法は、インプラントのほかにもあります。<br>あなたのお口の状態で、通院や期間がどう違うかを比べてみましょう。</div>
+      <div class="cmp" id="cmp"></div>
+      <div class="cmp-note">※ ブリッジは、両どなりに支えとなる健康な歯が必要です。お口の状態によっては選べない方法もあります。<br>※ 抜歯がある場合は、どの方法でも治りを待つ期間（約3か月）が含まれます。<br>※ 費用については別の資料でご説明します。</div>
+    </section>
+
+    <div class="foot"><span>回数・期間は目安です。検査の結果や治り方、ご予約の間隔によって変わり、その都度ご説明します。</span><span class="who"><b id="nameOut">　</b> 様　<span id="dateOut"></span></span></div>
+  </main>
+</div></div>
+
+<script>
+/* ===== 院内標準値（v=通院回数, w=週数）。ここを編集すれば全パターンに反映 ===== */
+const STD = {
+  first:   {v:[1,1], w:[1,1]},
+  tmpMake: {v:[1,2], w:[1,2]},    // 仮の歯の型取り
+  perio:   {v:[2,4], w:[4,8]},
+  caries:  {v:[2,4], w:[3,8]},
+  ext:     {v:[2,2], w:[1,1]},    // 抜歯＋抜糸
+  extWait: {v:[0,0], w:[13,13]},  // 約3か月
+  plan:    {v:[1,2], w:[1,2]},
+  graft:   {v:[2,2], w:[1,2]},    // 骨造成/サイナスリフト手術＋抜糸
+  graftWait:{v:[0,1], w:[26,26]}, // 約6か月
+  op:      {v:[2,2], w:[1,2]},    // 埋入手術＋抜糸
+  heal:    [4,13],                // 骨結合 約1〜3か月（メーカーにより異なる）
+  healAdd: [4,8],
+  healImm: [13,26],               // 抜歯と同日に埋入した場合の待機（約3〜6か月）                 // 同時の骨造成・ソケットリフト時の追加
+  second:  {v:[1,2], w:[2,4]},
+  impress: {v:[1,2], w:[2,3]},
+  temp:    {v:[2,3], w:[4,8]},
+  final:   {v:[1,1], w:[0,0]},
+  // 比較用
+  bridge:  {v:[4,6], w:[4,9]},     // 約1〜2か月
+  denture: {v:[3,4], w:[4,5]},     // 約1か月（装着後の調整は別途注記）
+  // 抜歯後の待ちはインプラントと同じ STD.extWait（約3か月）を使用
+};
+
+const DEF = {jaw:'lower', perio:false, caries:false, ext:'none', bone:'none', sinus:'none', stage:'one', tmp:'none', temp:'no'};
+const PRESETS = {
+  std:  {...DEF},
+  ext:  {...DEF, ext:'wait', tmp:'denture'},
+  hard: {...DEF, jaw:'upper', perio:true, ext:'wait', sinus:'sinus', stage:'two', tmp:'denture', temp:'yes'},
+};
+let S = Object.assign({...DEF}, JSON.parse(localStorage.getItem('tx2_state')||'{}'));
+let cur = +localStorage.getItem('tx2_cur')||0;
+let view = localStorage.getItem('tx2_view')||'flow';
+if(localStorage.getItem('tx2_hide')==='1') document.body.classList.add('hide-panel');
+
+const TMPNAME = {denture:'仮の入れ歯', fixed:'仮歯'};
+
+function build(s){
+  const L=[]; const add=o=>L.push(o);
+  const upper = s.jaw==='upper';
+  const sinus = upper ? s.sinus : 'none';
+  add({t:'初診・検査', s:'お口全体の状態を調べます', ph:'prep', ...STD.first});
+  if(s.tmp!=='none' && s.ext!=='none') add({t:`${TMPNAME[s.tmp]}の型取り`, s:'抜いた日から使えるように', ph:'prep', added:true, ...STD.tmpMake});
+  if(s.perio) add({t:'歯周病の治療', s:'長持ちさせる土台づくり', ph:'prep', added:true, ...STD.perio});
+  if(s.caries) add({t:'むし歯・根の治療', s:'ほかの歯を先に整えます', ph:'prep', added:true, ...STD.caries});
+  if(s.ext==='wait'){
+    add({t:'抜歯', s:'約1週間後に抜糸', ph:'surgery', added:true, tmpStart:true, ...STD.ext});
+    add({t:'抜歯後の治りを待つ', ph:'wait', added:true, label:'抜歯後の治り', ...STD.extWait});
+  }
+  add({t:'精密検査・計画', s:'CTで骨を確認し、計画をご説明', ph:'prep', ...STD.plan});
+  const stagedBone = s.bone==='staged', stagedSinus = sinus==='sinus';
+  if(stagedBone||stagedSinus){
+    const nm = stagedSinus && stagedBone ? '骨を増やす手術（サイナスリフト含む）' : stagedSinus ? 'サイナスリフト' : '骨を増やす手術';
+    add({t:nm, s: stagedSinus?'上あごの骨の高さを増やします':'約1週間後に抜糸', ph:'surgery', added:true, ...STD.graft});
+    add({t:'骨が固まるのを待つ', ph:'wait', added:true, label:'骨が固まる', ...STD.graftWait});
+  }
+  const extra=[]; if(s.ext==='imm') extra.push('抜歯'); if(s.bone==='simul') extra.push('骨造成'); if(sinus==='socket') extra.push('ソケットリフト');
+  add({t:'インプラント手術', s: extra.length? `${extra.join('・')}も同じ日に` : '約1週間後に抜糸', ph:'surgery', added: extra.length>0, tmpStart: s.ext!=='wait', ...STD.op});
+  const h = STD.heal.slice(); if(s.bone==='simul'||sinus==='socket'){h[0]+=STD.healAdd[0];h[1]+=STD.healAdd[1];}
+  if(s.ext==='imm'){ h[0]=Math.max(h[0],STD.healImm[0]); h[1]=Math.max(h[1],STD.healImm[1]); }
+  add({t:'骨と結びつくのを待つ', s: s.ext==='imm' ? '抜歯と同時のため、約3〜6か月' : '期間はインプラントの種類で異なります', ph:'wait', v:[0,1], w:h, label:'骨と結びつく'});
+  if(s.stage==='two') add({t:'頭を出す小さな手術', s:'2回法の場合', ph:'surgery', ...STD.second});
+  add({t:'型取り', s:'歯の形と色を決めます', ph:'final', ...STD.impress});
+  if(s.temp==='yes') add({t:'仮歯で確認', s:'形・かみ合わせを慣らします', ph:'final', added:true, ...STD.temp});
+  add({t:'最終の歯を入れる', s:'かみ合わせを確認', ph:'final', tmpEnd:true, ...STD.final});
+  return L;
+}
+const sum=(L,i)=>L.slice(i).reduce((a,x)=>[a[0]+x.v[0],a[1]+x.v[1],a[2]+x.w[0],a[3]+x.w[1]],[0,0,0,0]);
+const rng=(a,b)=>a===b?`${a}`:`${a}〜${b}`;
+const mo=w=>w/4.345;
+const moR=(a,b)=>{const x=Math.max(1,Math.round(mo(a))), y=Math.max(x,Math.round(mo(b))); return rng(x,y);};
+const wk2txt=w=> w[1]<8 ? `約${rng(w[0],w[1])}週間` : `約${moR(w[0],w[1])}か月`;
+
+function renderFlow(L){
+  if(cur>=L.length) cur=0;
+  const r=sum(L,cur), remain=cur>0;
+  document.getElementById('vLab').textContent = remain?'最終の歯まで あと':'通院の回数';
+  document.getElementById('mLab').textContent = remain?'ここから最終の歯まで':'治療の期間';
+  document.getElementById('vNum').textContent = rng(r[0],r[1]);
+  document.getElementById('mNum').textContent = moR(r[2],r[3]);
+
+  const up=S.jaw==='upper'; const ch=[];
+  if(S.perio)ch.push('歯周病の治療'); if(S.caries)ch.push('むし歯・根の治療');
+  if(S.ext==='wait')ch.push('抜歯と治りを待つ期間'); if(S.ext==='imm')ch.push('手術と同日の抜歯');
+  if(S.bone==='simul')ch.push('骨造成（手術と同時）'); if(S.bone==='staged')ch.push('骨造成と待つ期間');
+  if(up&&S.sinus==='socket')ch.push('ソケットリフト'); if(up&&S.sinus==='sinus')ch.push('サイナスリフトと待つ期間');
+  if(S.tmp!=='none')ch.push(`歯がない間は${TMPNAME[S.tmp]}`);
+  if(S.temp==='yes')ch.push('仮歯での確認');
+  document.getElementById('chips').innerHTML = ch.length? ch.map(c=>`<span class="chip">${c}</span>`).join('') : '<span class="chip none">追加の治療はありません（標準の流れ）</span>';
+
+  // steps
+  let inTmp=false;
+  const el=document.getElementById('steps');
+  const dense = L.length+1 > 8;
+  el.classList.toggle('dense', dense);
+  document.body.classList.toggle('dense-tl', dense);
+  el.innerHTML = L.map((x,i)=>{
+    if(x.tmpStart) inTmp=true;
+    const showTmp = S.tmp!=='none' && inTmp && x.ph==='wait';
+    if(x.tmpEnd) inTmp=false;
+    const meta = x.ph==='wait' ? `${wk2txt(x.w)}・通院ほぼなし` : `通院 ${rng(x.v[0],x.v[1])}回`;
+    const cls=['st', x.ph==='wait'?'wait':'', x.added?'added':'', i<cur?'done':'', i===cur?'cur':''].join(' ');
+    return `<div class="${cls}" data-i="${i}"><div class="n">${i+1}</div>${x.added&&x.ph!=='wait'?'<span class="tag">追加</span>':''}<div class="tt">${x.t}</div>${x.s?`<div class="ss">${x.s}</div>`:''}<div class="mm">${meta}</div>${showTmp?`<div class="tmp">この間は${TMPNAME[S.tmp]}で過ごします</div>`:''}</div>`;
+  }).join('') + `<div class="st maint"><div class="n">∞</div><div class="tt">定期メンテナンス</div><div class="ss">治療後もずっと</div><div class="mm">3〜6か月ごと</div></div>`;
+  el.querySelectorAll('.st[data-i]').forEach(c=>c.onclick=()=>{cur=+c.dataset.i;localStorage.setItem('tx2_cur',cur);render();});
+
+  // timeline
+  const T=document.getElementById('track'); const W=T.clientWidth||980;
+  const mid=L.map(x=>Math.max(.6,(x.w[0]+x.w[1])/2));
+  const tot=sum(L,0); const midSum=mid.reduce((a,b)=>a+b,0);
+  const scaleW=Math.max(tot[3], midSum);
+  const px=w=>w/scaleW*W;
+  let x=0, html='', lastBadge=-99, row=0, tS=null, tE=null;
+  L.forEach((s,i)=>{
+    const w=px(mid[i]);
+    if(s.tmpStart && tS===null) tS=x;
+    if(s.tmpEnd) tE=x;
+    let lbl='';
+    if(s.ph==='wait'){ const full=`${s.label}　${wk2txt(s.w)}`, short=wk2txt(s.w);
+      lbl = w>full.length*18+20 ? full : (w>short.length*18+14 ? short : ''); }
+    html+=`<div class="seg-bar ${s.ph} ${s.added?'added':''}" style="left:${x}px;width:${Math.max(3,w-3)}px">${lbl}</div>`;
+    const nv=s.v[0];
+    for(let k=0;k<nv;k++){ const dx = x + (nv===1? Math.min(w/2,10): 8 + (w-16)*k/Math.max(1,nv-1)); html+=`<div class="dot" style="left:${dx}px"></div>`; }
+    const bx = x + Math.min(w/2, 14);
+    row = (bx-lastBadge<32)? (row?0:1) : 0;
+    const top = row? 0 : 24;
+    html+=`<div class="stem" style="left:${bx}px;top:${top+28}px;height:${58-top-28}px"></div><div class="badge ${s.added?'added':''}" style="left:${bx}px;top:${top}px">${i+1}</div>`;
+    lastBadge=bx;
+    if(i===cur && cur>0) html+=`<div class="now" style="left:${x}px"><span>いまここ</span></div>`;
+    x+=w;
+  });
+  const extra=px(tot[3])-x;
+  if(extra>6) html+=`<div class="endcap" style="left:${x}px;width:${extra}px">${extra>110?'長くかかる場合':''}</div>`;
+  // tooth-gap band
+  if(tS!==null && tE!==null && tE>tS){
+    const has=S.tmp!=='none';
+    const txt = has ? `この間は${TMPNAME[S.tmp]}で過ごします` : 'この間は歯がない状態になります';
+    html+=`<div class="tband ${has?'':'gap'}" style="left:${tS}px;width:${tE-tS}px">${(tE-tS)>txt.length*15+28?txt:(has?TMPNAME[S.tmp]:'歯がない期間')}</div>`;
+  }
+  const totM=Math.ceil(mo(scaleW)); const step= totM>14?3:(totM>7?2:1);
+  for(let m=0;m<=totM;m+=step){ const tx=px(m*4.345); if(tx<=W-10) html+=`<div class="tick" style="left:${Math.max(14,tx)}px">${m===0?'今日':m+'か月'}</div>`; }
+  T.innerHTML=html;
+}
+
+function renderCmp(L){
+  const s=S, t=sum(L,0);
+  const pre = (s.perio?STD.perio.v:[0,0]).map((v,i)=>v+(s.caries?STD.caries.v[i]:0)+1);
+  const preW = (s.perio?STD.perio.w:[0,0]).map((v,i)=>v+(s.caries?STD.caries.w[i]:0)+1);
+  const alt=(k)=>{ const b=STD[k]; const ex=s.ext!=='none';
+    return [pre[0]+b.v[0]+(ex?2:0), pre[1]+b.v[1]+(ex?2:0), preW[0]+b.w[0]+(ex?STD.extWait.w[0]+1:0), preW[1]+b.w[1]+(ex?STD.extWait.w[1]+1:0)]; };
+  const cols=[{k:'imp',n:'インプラント',p:'あなたの計画',r:t,me:true},{k:'br',n:'ブリッジ',p:'両どなりの歯で支える',r:alt('bridge')},{k:'de',n:'部分入れ歯',p:'取り外し式',r:alt('denture')}];
+  const maxW=Math.max(...cols.map(c=>c.r[3]));
+  const rows=[
+    ['通院の回数', c=>`<div><span class="num">約<em>${rng(c.r[0],c.r[1])}</em>回</span>${c.k==='de'?'<div class="sub">＋入れたあとに調整で数回通院</div>':''}</div>`],
+    ['治療の期間', c=>`<div class="barwrap"><span class="num">約<em>${moR(c.r[2],c.r[3])}</em>か月</span><div class="bar" style="width:${Math.max(6,(c.r[2]+c.r[3])/2/maxW*100)}%"></div></div>`],
+    ['手術', c=>({imp:['m','必要です'],br:['g','不要'],de:['g','不要']})[c.k]],
+    ['まわりの歯', c=>({imp:['g','削らずにすみます'],br:['b','両どなりの歯を削って支えにします'],de:['m','バネをかける歯に負担がかかります']})[c.k]],
+    ['かみごこち', c=>({imp:['g','自分の歯に近い感覚'],br:['g','比較的よくかめます'],de:['m','硬いものはかみにくいことがあります']})[c.k]],
+    ['見た目', c=>({imp:['g','自然な見た目にできます'],br:['m','保険の素材では見た目に限りがあります'],de:['m','金属のバネが見えることがあります']})[c.k]],
+    ['毎日のお手入れ', c=>({imp:['g','歯みがき＋定期メンテナンス'],br:['m','橋の下の清掃に工夫が必要'],de:['m','毎日外して洗います']})[c.k]],
+    ['保険', c=>({imp:['b','使えません（自費診療）'],br:['g','使えます（素材により自費）'],de:['g','使えます（素材により自費）']})[c.k]],
+  ];
+  const sym={g:'○',m:'△',b:'！'};
+  let h='<div></div>'+cols.map(c=>`<div class="colh ${c.me?'me':''}"><h3>${c.n}</h3><p>${c.p}</p></div>`).join('');
+  rows.forEach((r,ri)=>{
+    h+=`<div class="rh">${r[0]}</div>`;
+    cols.forEach(c=>{ let v=r[1](c); if(Array.isArray(v)) v=`<span class="mark mk-${v[0]}">${sym[v[0]]}</span>${v[1]}`;
+      h+=`<div class="c ${c.me?'me':''} ${ri===rows.length-1?'last':''}">${v}</div>`; });
+  });
+  document.getElementById('cmp').innerHTML=h;
+}
+
+function render(){
+  document.querySelectorAll('.seg').forEach(g=>g.querySelectorAll('button').forEach(b=>b.classList.toggle('on', S[g.dataset.key]===b.dataset.v)));
+  document.querySelectorAll('[data-tog]').forEach(b=>b.classList.toggle('on', !!S[b.dataset.tog]));
+  document.getElementById('sinusGrp').classList.toggle('disabled', S.jaw!=='upper');
+  document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on', b.dataset.view===view));
+  document.getElementById('v-flow').classList.toggle('on', view==='flow');
+  document.getElementById('v-cmp').classList.toggle('on', view==='cmp');
+  document.getElementById('title').textContent = view==='flow' ? 'あなたのインプラント治療の流れ' : '治療方法のくらべかた';
+  const L=build(S);
+  if(view==='flow') renderFlow(L); else renderCmp(L);
+  document.getElementById('nameOut').textContent = document.getElementById('name').value || '　';
+  const d=new Date(); document.getElementById('dateOut').textContent=`${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日 作成`;
+  localStorage.setItem('tx2_state', JSON.stringify(S));
+}
+
+document.querySelectorAll('.seg').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button'); if(!b)return; S[g.dataset.key]=b.dataset.v; cur=0; localStorage.setItem('tx2_cur',0); render();}));
+document.querySelectorAll('[data-tog]').forEach(b=>b.onclick=()=>{S[b.dataset.tog]=!S[b.dataset.tog]; cur=0; render();});
+document.querySelectorAll('[data-preset]').forEach(b=>b.onclick=()=>{S={...PRESETS[b.dataset.preset]}; cur=0; render();});
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{view=b.dataset.view; localStorage.setItem('tx2_view',view); render();});
+document.getElementById('reset').onclick=()=>{cur=0;localStorage.setItem('tx2_cur',0);render();};
+document.getElementById('print').onclick=()=>window.print();
+const setHide=h=>{document.body.classList.toggle('hide-panel',h); localStorage.setItem('tx2_hide',h?'1':'0'); setTimeout(render,320);};
+document.getElementById('hidePanel').onclick=()=>setHide(true);
+document.getElementById('openPanel').onclick=()=>setHide(false);
+const nm=document.getElementById('name'); nm.value=localStorage.getItem('tx2_name')||''; nm.oninput=()=>{localStorage.setItem('tx2_name',nm.value);render();};
+
+function fit(){const s=Math.min(innerWidth/1440, innerHeight/1080); document.getElementById('stage').style.transform=`scale(${s})`;}
+addEventListener('resize',()=>{fit();});
+fit(); render();
+document.fonts && document.fonts.ready.then(render);
+</script>
+<script>
+if('serviceWorker' in navigator && location.protocol==='https:'){ navigator.serviceWorker.register('sw.js').catch(()=>{}); }
+</script>
+</body>
+</html>
