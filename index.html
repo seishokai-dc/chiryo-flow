@@ -63,7 +63,7 @@ body.hide-panel #openPanel{display:block}
 .view{display:none}
 .view.on{display:block}
 
-.sum{display:grid;grid-template-columns:250px 250px 1fr;gap:14px;margin-top:14px;height:140px}
+.sum{display:grid;grid-template-columns:250px 250px 1fr;gap:14px;margin-top:14px;height:154px}
 .card{background:var(--paper);border-radius:18px;padding:16px 22px;box-shadow:0 5px 16px rgba(31,90,91,.08);overflow:hidden}
 .card .lab{font-size:18px;font-weight:700;color:var(--teal);white-space:nowrap}
 .card .big{font-size:24px;font-weight:700;margin-top:6px;white-space:nowrap}
@@ -135,7 +135,18 @@ body.hide-panel #steps.dense{grid-template-columns:repeat(6,1fr)}
 #steps.dense .st .tmp{font-size:12.5px}
 #steps.dense .st.added .tag{font-size:12px;top:5px;right:6px}
 #steps.dense .st.cur:after{font-size:12px;bottom:5px;right:5px}
-body.dense-tl .sum{height:124px}
+body.dense-tl .sum{height:auto;min-height:134px}
+body.dense-tl .chips{gap:4px}
+body.dense-tl .chip{font-size:15px;padding:2px 10px}
+#sheet .chip{font-size:18px!important;padding:4px 13px!important}
+#steps.nosub .ss{display:none}
+#stage #steps.nosub{gap:5px 8px;margin-top:6px}
+#stage #steps.nosub .st{min-height:64px;padding-top:5px;padding-bottom:5px}
+#stage #steps.nosub .st.added:not(.wait){padding-top:19px}
+body.dense-tl .card{padding-top:10px;padding-bottom:8px}
+body.dense-tl .card .big{margin-top:2px}
+body.dense-tl .card .note{margin-top:0}
+body.dense-tl .chips{margin-top:6px}
 body.dense-tl .card .big em{font-size:52px}
 body.dense-tl .tl{margin-top:12px}
 .st.maint .n{background:#E9D6B8;color:var(--teal)}
@@ -166,14 +177,38 @@ body.dense-tl .tl{margin-top:12px}
 .foot .who{font-size:17px;color:var(--ink);white-space:nowrap}
 .foot .who b{font-weight:500;border-bottom:1.5px solid var(--ink);padding:0 6px;display:inline-block;min-width:150px;text-align:center}
 
+/* ---------- 印刷専用シート（A4横・1枚） ---------- */
+#sheet{position:fixed;left:-6000px;top:0;visibility:hidden;pointer-events:none}
+#sheet #patient{--k:1;width:1440px;height:1018px;padding:22px 40px 0;overflow:hidden;background:#fff}
+#sheet .sum{height:auto;min-height:124px}
+#sheet .card{box-shadow:none;border:1.5px solid var(--line)}
+#sheet .card.add{border-color:var(--sand)}
+#sheet .foot{bottom:10px;font-size:17px}
+#sheet .foot .who{font-size:21px}
+#sheet #steps{grid-template-columns:repeat(var(--cols,5),1fr);gap:10px}
+#sheet .st{min-height:calc(92px*var(--k));padding:calc(9px*var(--k)) 10px calc(9px*var(--k)) calc(48px*var(--k));box-shadow:none;border:1.5px solid var(--line)}
+#sheet .st.added{padding-top:calc(25px*var(--k));border-color:#D9C3A3}
+#sheet .st .n{left:10px;top:10px;width:calc(29px*var(--k));height:calc(29px*var(--k));font-size:calc(16px*var(--k))}
+#sheet .st .tt{font-size:calc(20px*var(--k))}
+#sheet .st .ss{font-size:calc(16px*var(--k))}
+#sheet .st .mm{font-size:calc(17px*var(--k))}
+#sheet .st .tmp{font-size:calc(15px*var(--k))}
+#sheet .st.done{opacity:.55}
+#sheet .cmp .c{font-size:calc(18px*var(--k));min-height:calc(62px*var(--k));border:1px solid #EAE3D4}
+#sheet .cmp .rh{font-size:calc(18px*var(--k))}
+#sheet .cmp .colh{border:1px solid #EAE3D4}
 @media print{
-  @page{size:A4 landscape;margin:0}
-  html,body{background:#fff;overflow:visible;height:auto}
-  #viewport{position:static;display:block}
-  #stage{transform:none!important;width:1440px;height:1080px;zoom:.7}
-  #panel,#openPanel,.tabs{display:none!important}
-  body.hide-panel #steps{grid-template-columns:repeat(5,1fr)}
-  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  html,body{background:#fff!important;overflow:visible!important;height:auto!important;margin:0!important}
+  #viewport{display:none!important}
+  *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+  #sheet{position:relative;left:auto;top:auto;visibility:visible;overflow:hidden;break-inside:avoid;break-after:avoid}
+  #sheet #patient{position:absolute;left:0;top:0;transform-origin:0 0}
+  /* Chrome / Edge：用紙そのものを横にする */
+  body.p-land #sheet{width:297mm;height:209mm}
+  body.p-land #sheet #patient{transform:translate(10mm,6.5mm) scale(.727)}
+  /* iPad / Safari：用紙は縦のまま、中身を90度回して横長に使う */
+  body.p-rot #sheet{width:184mm;height:260mm;margin:0 auto}
+  body.p-rot #sheet #patient{transform:translateX(184mm) rotate(90deg) scale(.682)}
 }
 </style>
 </head>
@@ -240,6 +275,7 @@ body.dense-tl .tl{margin-top:12px}
     <div class="foot"><span>回数・期間は目安です。検査の結果や治り方、ご予約の間隔によって変わり、その都度ご説明します。</span><span class="who"><b id="nameOut">　</b> 様　<span id="dateOut"></span></span></div>
   </main>
 </div></div>
+<div id="sheet" aria-hidden="true"></div>
 
 <script>
 /* ===== 院内標準値（v=通院回数, w=週数）。ここを編集すれば全パターンに反映 ===== */
@@ -278,6 +314,7 @@ let cur = +localStorage.getItem('tx2_cur')||0;
 let view = localStorage.getItem('tx2_view')||'flow';
 if(localStorage.getItem('tx2_hide')==='1') document.body.classList.add('hide-panel');
 
+let FORCE_W=0; // 印刷シート作成中だけ幅を固定
 const TMPNAME = {denture:'仮の入れ歯', fixed:'仮歯'};
 
 function build(s){
@@ -347,10 +384,13 @@ function renderFlow(L){
     const cls=['st', x.ph==='wait'?'wait':'', x.added?'added':'', i<cur?'done':'', i===cur?'cur':''].join(' ');
     return `<div class="${cls}" data-i="${i}"><div class="n">${i+1}</div>${x.added&&x.ph!=='wait'?'<span class="tag">追加</span>':''}<div class="tt">${x.t}</div>${x.s?`<div class="ss">${x.s}</div>`:''}<div class="mm">${meta}</div>${showTmp?`<div class="tmp">この間は${TMPNAME[S.tmp]}で過ごします</div>`:''}</div>`;
   }).join('') + `<div class="st maint"><div class="n">∞</div><div class="tt">定期メンテナンス</div><div class="ss">治療後もずっと</div><div class="mm">3〜6か月ごと</div></div>`;
+  // 画面に入りきらないときだけ補足文を省く
+  el.classList.remove('nosub');
+  if(el.offsetTop+el.offsetHeight > document.querySelector('#stage .foot').offsetTop-10) el.classList.add('nosub');
   el.querySelectorAll('.st[data-i]').forEach(c=>c.onclick=()=>{cur=+c.dataset.i;localStorage.setItem('tx2_cur',cur);render();});
 
   // timeline
-  const T=document.getElementById('track'); const W=T.clientWidth||980;
+  const T=document.getElementById('track'); const W=FORCE_W||T.clientWidth||980;
   const mid=L.map(x=>Math.max(.6,(x.w[0]+x.w[1])/2));
   const tot=sum(L,0); const midSum=mid.reduce((a,b)=>a+b,0);
   const scaleW=Math.max(tot[3], midSum);
@@ -428,6 +468,7 @@ function render(){
   document.getElementById('nameOut').textContent = document.getElementById('name').value || '　';
   const d=new Date(); document.getElementById('dateOut').textContent=`${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日 作成`;
   localStorage.setItem('tx2_state', JSON.stringify(S));
+  queueSheet();
 }
 
 document.querySelectorAll('.seg').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button'); if(!b)return; S[g.dataset.key]=b.dataset.v; cur=0; localStorage.setItem('tx2_cur',0); render();}));
@@ -435,7 +476,34 @@ document.querySelectorAll('[data-tog]').forEach(b=>b.onclick=()=>{S[b.dataset.to
 document.querySelectorAll('[data-preset]').forEach(b=>b.onclick=()=>{S={...PRESETS[b.dataset.preset]}; cur=0; render();});
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{view=b.dataset.view; localStorage.setItem('tx2_view',view); render();});
 document.getElementById('reset').onclick=()=>{cur=0;localStorage.setItem('tx2_cur',0);render();};
-document.getElementById('print').onclick=()=>window.print();
+/* ===== 印刷：A4横1枚のシートを別に組み、入る最大の文字サイズを自動で選ぶ ===== */
+const isSafari=/AppleWebKit/.test(navigator.userAgent) && !/Chrome|Chromium|Edg\//.test(navigator.userAgent); // iPadの全ブラウザを含む
+document.body.classList.add(isSafari?'p-rot':'p-land');
+const pageCss=document.createElement('style');
+pageCss.textContent=isSafari?'@page{size:A4 portrait;margin:8mm}':'@page{size:A4 landscape;margin:0}';
+document.head.appendChild(pageCss);
+function buildSheet(){
+  const sheet=document.getElementById('sheet'), L=build(S);
+  if(view==='flow'){ FORCE_W=1360; renderFlow(L); }
+  const p=document.getElementById('patient').cloneNode(true);
+  if(view==='flow'){ FORCE_W=0; renderFlow(L); }
+  p.removeAttribute('data-screen-label');
+  p.querySelector('.tabs').remove();
+  p.querySelectorAll('.view:not(.on)').forEach(v=>v.remove());
+  const st=p.querySelector('#steps'); if(st) st.classList.remove('dense','nosub');
+  sheet.replaceChildren(p);
+  const top=p.getBoundingClientRect().top, limit=p.querySelector('.foot').getBoundingClientRect().top-top-10;
+  const last=st||p.querySelector('.cmp-note');
+  const fits=()=>last.getBoundingClientRect().bottom-top<=limit;
+  for(let k=1.35;k>=.7;k-=.05){
+    p.style.setProperty('--k',k.toFixed(2));
+    for(const c of (st?[4,5,6]:[0])){ if(c) p.style.setProperty('--cols',c); if(fits()) return; }
+  }
+}
+let sheetTimer;
+const queueSheet=()=>{clearTimeout(sheetTimer); sheetTimer=setTimeout(buildSheet,250);};
+addEventListener('beforeprint',buildSheet);
+document.getElementById('print').onclick=()=>{buildSheet(); window.print();};
 const setHide=h=>{document.body.classList.toggle('hide-panel',h); localStorage.setItem('tx2_hide',h?'1':'0'); setTimeout(render,320);};
 document.getElementById('hidePanel').onclick=()=>setHide(true);
 document.getElementById('openPanel').onclick=()=>setHide(false);
